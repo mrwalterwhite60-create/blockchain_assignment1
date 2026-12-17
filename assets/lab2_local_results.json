@@ -1,0 +1,53 @@
+{
+  "accounts": {
+    "buyer": "0x57857F4bED9Ec594d7b497E612c3eABabb000E0d",
+    "seller": "0xa6A6E369C025372EEC83DD29995E5E87bA33F314",
+    "oracle": "0x714CF3db1f02fFB207764971F9E7602EA1E8bC3b"
+  },
+  "gas": {
+    "deploy_escrow": 778575,
+    "fund": 67083,
+    "reportReading_compliant": 26226,
+    "confirmDelivery_delivered": 38688,
+    "reportReading_breach": 29292,
+    "confirmDelivery_refunded": 38668
+  },
+  "scenarios": {
+    "normal_delivery": {
+      "contract": "0xB5ebF4b6FB1Ab1894E973996201E2b25DBD36b73",
+      "state": "Delivered",
+      "breached": false,
+      "seller_payout_wei": "1000000000000000"
+    },
+    "breach_refund": {
+      "contract": "0x3dFB7272b3b00Ec5e29a0e13589C0B9B3015312B",
+      "state": "Refunded",
+      "breached": true,
+      "buyer_refund_wei": "1000000000000000"
+    },
+    "negative_test": {
+      "caller": "Seller",
+      "method": "reportReading(50, ...)",
+      "reverted": true,
+      "reason": "execution reverted: not allowed"
+    },
+    "python_part_e": {
+      "contract": "0xeB43D1Bb746B0dCDe49aC5f5cBBf66C8643AAc6e",
+      "initial_state": "Funded",
+      "final_state": "Delivered",
+      "report_gasUsed": 26226,
+      "confirm_gasUsed": 38688,
+      "data_hash": "0xe5a97979daf401c10dd7fc435e964039409705abd9c9bad64aaffd054849e7d8"
+    }
+  },
+  "token": {
+    "contract": "0x99E9493fe1e93114158471DC18895859f4B93372",
+    "name": "AITU Loyalty Point",
+    "symbol": "ALP",
+    "decimals": 18,
+    "deploy_gasUsed": 954515,
+    "transfer_gasUsed": 52194,
+    "buyer_balance_alp": "999900",
+    "seller_balance_alp": "100"
+  }
+}
