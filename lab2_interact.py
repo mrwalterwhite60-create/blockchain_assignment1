@@ -9,8 +9,10 @@ local compilation as ColdChainEscrow.abi.json.
 
 import json
 import os
+import time
 from pathlib import Path
 from web3 import Web3
+from web3.exceptions import ContractLogicError, Web3RPCError
 
 try:
     from dotenv import load_dotenv
@@ -62,24 +64,29 @@ def show_state(w3: Web3, escrow) -> dict:
     return snapshot
 
 
-def send(w3: Web3, account, fn):
+def send(w3: Web3, account, fn, retries: int = 4):
     """Build, sign, and send a contract call; return the transaction receipt."""
-    tx = fn.build_transaction(
-        {
-            "from": account.address,
-            "nonce": w3.eth.get_transaction_count(account.address),
-        }
-    )
-    signed = account.sign_transaction(tx)
-    tx_hash = w3.eth.send_raw_transaction(signed.raw_transaction)
-    receipt = w3.eth.wait_for_transaction_receipt(tx_hash)
-    gas_price = receipt.get("effectiveGasPrice", tx.get("gasPrice", 0))
-    cost_eth = w3.from_wei(receipt["gasUsed"] * gas_price, "ether")
-    print(
-        f"tx {Web3.to_hex(receipt['transactionHash'])} status={receipt['status']} "
-        f"gasUsed={receipt['gasUsed']} cost={cost_eth} ETH"
-    )
-    return receipt
+    for attempt in range(retries):
+        try:
+            nonce = max(
+                w3.eth.get_transaction_count(account.address, "latest"),
+                w3.eth.get_transaction_count(account.address, "pending"),
+            )
+            tx = fn.build_transaction({"from": account.address, "nonce": nonce})
+            signed = account.sign_transaction(tx)
+            tx_hash = w3.eth.send_raw_transaction(signed.raw_transaction)
+            receipt = w3.eth.wait_for_transaction_receipt(tx_hash)
+            gas_price = receipt.get("effectiveGasPrice", tx.get("gasPrice", 0))
+            cost_eth = w3.from_wei(receipt["gasUsed"] * gas_price, "ether")
+            print(
+                f"tx {Web3.to_hex(receipt['transactionHash'])} status={receipt['status']} "
+                f"gasUsed={receipt['gasUsed']} cost={cost_eth} ETH"
+            )
+            return receipt
+        except (ContractLogicError, Web3RPCError):
+            if attempt == retries - 1:
+                raise
+            time.sleep(2.5)
 
 
 if __name__ == "__main__":

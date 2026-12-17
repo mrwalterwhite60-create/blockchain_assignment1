@@ -303,7 +303,7 @@ Same-block double-spend rejected -&gt; block rejected: sender balance 10t would 
 <!-- ==================== PAGE 3: LAB 2 DEPLOYMENT, SCENARIOS, TOKEN & PYTHON ==================== -->
 <div class="page">
   <h2>Lab 2 — Smart Contract, Loyalty Token &amp; Python Web3 Execution</h2>
-  <p><span class="badge">Compiled (solc 0.8.24) &amp; Verified on Local EVM (py-evm)</span> &nbsp;Contracts: <code>ColdChainEscrow.sol</code> &amp; <code>LoyaltyToken.sol</code> (<code>solc 0.8.24</code>, OpenZeppelin ERC-20)</p>
+  <p><span class="badge">Live Verified on Ethereum Sepolia Testnet + Local EVM</span> &nbsp;Contracts: <code>ColdChainEscrow.sol</code> &amp; <code>LoyaltyToken.sol</code> (<code>solc 0.8.24</code>, OpenZeppelin ERC-20)</p>
 
   <table>
     <thead>
@@ -316,18 +316,18 @@ Same-block double-spend rejected -&gt; block rejected: sender balance 10t would 
     <tbody>
       <tr>
         <td><strong>Buyer / Seller / Oracle</strong></td>
-        <td><code>0x57857F4bED9Ec594d7b497E612c3eABabb000E0d</code><br><code>0xa6A6E369C025372EEC83DD29995E5E87bA33F314</code><br><code>0x714CF3db1f02fFB207764971F9E7602EA1E8bC3b</code></td>
+        <td><code>0x72e37415D1de1C877d4B7e78F58f2eA609Dac114</code><br><code>0x9314048Fd2C9f1c1BDfbFA1EB58A0F23EE982451</code><br><code>0x492A2cA1F3DFaa2aD5aFDd04213b057b8Bf8C1e4</code></td>
         <td>3 distinct test accounts funded for escrow, settlement, and oracle telemetry roles.</td>
       </tr>
       <tr>
         <td><strong>Escrow #1 (Normal)</strong></td>
-        <td><code>0xB5ebF4b6FB1Ab1894E973996201E2b25DBD36b73</code></td>
-        <td><code>tempX10=65</code> (6.5°C ≤ 8.0°C) → <code>state=Delivered (2)</code>, <code>breached=False</code>, Seller paid <code>0.001 ETH</code>.<br><small>Local EVM verified (run deploy_sepolia.py or Remix for Sepolia tx hash)</small></td>
+        <td><code>0xB7159D58A5ba354042EC697F4766F7fdF0fC44b4</code></td>
+        <td><code>tempX10=65</code> (6.5°C ≤ 8.0°C) → <code>state=Delivered (2)</code>, <code>breached=False</code>, Seller paid <code>0.001 ETH</code>.<br><span style="font-size:6.3pt;font-family:Consolas,monospace;word-break:break-all;color:#334155">deploy: 0xf988dd93fad8106eb842567e19670f483291fa461364403a6ced6d07a6a30b6d | fund: 0x5ac029492d9bb025ea7a570c0868cab404fb925b74af47ed986730d7348bf180 | report: 0xfc4361d8997b5a37f792948be84e0c22b6db40587ec6607e09d792d3d2ecfc2b | confirm: 0xd3ae0e93c14b30a5eb9b062c9479b55c07420c8d353a8e626545192ba534def8</span></td>
       </tr>
       <tr>
         <td><strong>Escrow #2 (Breach)</strong></td>
-        <td><code>0x3dFB7272b3b00Ec5e29a0e13589C0B9B3015312B</code></td>
-        <td><code>tempX10=95</code> (9.5°C &gt; 8.0°C) → <code>state=Refunded (3)</code>, <code>breached=True</code>, Buyer refunded <code>0.001 ETH</code>.<br><small>Local EVM verified (run deploy_sepolia.py or Remix for Sepolia tx hash)</small></td>
+        <td><code>0x840b79521a3B30C84ca46138Fe191Baa79402b0e</code></td>
+        <td><code>tempX10=95</code> (9.5°C &gt; 8.0°C) → <code>state=Refunded (3)</code>, <code>breached=True</code>, Buyer refunded <code>0.001 ETH</code>.<br><span style="font-size:6.3pt;font-family:Consolas,monospace;word-break:break-all;color:#334155">deploy: 0x96a5a0eb44ca5be431027d5f99a726633d508f3a91355f4a49cd7297773a000b | fund: 0xc93d9d704714a3252c6ad94f32571a61e2710630d980e019270864f973a5c2aa | report: 0x33576978040ce5000ac80e3d7a46f10e7ecc18dc85ecc76efa8c098e1fb6c652 | confirm: 0x305f60e5b1fbc564d0602e2cdde86686e71b35f9454c02f2041eda8c81749172</span></td>
       </tr>
       <tr>
         <td><strong>Negative Test (Seller)</strong></td>
@@ -336,8 +336,8 @@ Same-block double-spend rejected -&gt; block rejected: sender balance 10t would 
       </tr>
       <tr>
         <td><strong>LoyaltyToken (ALP)</strong></td>
-        <td><code>0x99E9493fe1e93114158471DC18895859f4B93372</code></td>
-        <td>Supply: <code>1,000,000 ALP</code>. Transferred <code>100 ALP</code> (<code>100×10^18</code>). Buyer: <code>999,900 ALP</code>, Seller: <code>100 ALP</code>.<br><small>Local EVM verified (run deploy_sepolia.py or Remix for Sepolia tx hash)</small></td>
+        <td><code>0xa4a9aFf031037E2e02f84f1C04975D8536309Ed5</code></td>
+        <td>Supply: <code>1,000,000 ALP</code>. Transferred <code>100 ALP</code> (<code>100×10^18</code>). Buyer: <code>999,900 ALP</code>, Seller: <code>100 ALP</code>.<br><span style="font-size:6.3pt;font-family:Consolas,monospace;word-break:break-all;color:#334155">deploy: 0xfd5ecd2af513d1f2f4df6021b2ae315b823039aec8743942f60a1bb06b5cd8c1 | transfer: 0xf67807665d2b80a4bd7d15de17e202f5046acce9586ca1ba980fab47ed5a7a6a</span></td>
       </tr>
     </tbody>
   </table>
@@ -349,17 +349,17 @@ Same-block double-spend rejected -&gt; block rejected: sender balance 10t would 
 
   <h3>Part E — Python <code>web3.py</code> Interaction Output (<code>lab2_interact.py</code>, Escrow #3)</h3>
   <pre>=== Part E: Python Interaction Flow (Escrow #3, dataHash = Web3.keccak(text="demo batch #1")) ===
-Contract : 0xeB43D1Bb746B0dCDe49aC5f5cBBf66C8643AAc6e
+Contract : 0xb7785f7461D78D149522e342ede71b5FD97ad67F
 dataHash : 0xe5a97979daf401c10dd7fc435e964039409705abd9c9bad64aaffd054849e7d8
 --- Initial State ---
-buyer   : 0x57857F4bED9Ec594d7b497E612c3eABabb000E0d
-seller  : 0xa6A6E369C025372EEC83DD29995E5E87bA33F314
+buyer   : 0x72e37415D1de1C877d4B7e78F58f2eA609Dac114
+seller  : 0x9314048Fd2C9f1c1BDfbFA1EB58A0F23EE982451
 state   : Funded
 price   : 0.001 ETH
 breached: False
 --- Oracle Calls ---
-reportReading(65, dataHash) -> status=1  gasUsed=26226
-confirmDelivery()           -> status=1  gasUsed=38688
+reportReading(65, dataHash) -&gt; tx 0xcbc98c2e10ed7b371fc0badd525d7c644bc00fd30da02ed9d7bdca164a935893  status=1  gasUsed=20226
+confirmDelivery()           -&gt; tx 0x84a0e4e97d697fcc44fec893bb1f740d2a6d84891891dd1bbb68958cb4c777b3  status=1  gasUsed=43671
 --- Final State ---
 state   : Delivered
 price   : 0 ETH
@@ -506,7 +506,7 @@ breached: False</pre>
 
   <h2>AI Use Statement</h2>
   <div class="callout">
-    <p>In preparing this portfolio, AI assistance (Antigravity / Gemini) was used to structure the Jupyter notebook tasks, verify Solidity compiler compatibility, scaffold local EVM test scripts (<code>verify_lab2_local.py</code>), format the report layout, and refine technical prose in English. All cryptographic experiments in Lab 1 (avalanche counts, difficulties 3–6 benchmarks, tampering, forgery, impersonation, and the <code>BalancedChain</code> double-spend extension) were executed locally in Python, and all Lab 2 smart contracts were compiled with <code>solc 0.8.24</code> and verified against a local EVM (<code>py-evm</code>) alongside live market prices retrieved from CoinGecko, ExchangeRate API, and public Ethereum/Arbitrum RPCs. I personally reviewed, validated, and take full academic responsibility for all code, outputs, economic calculations, and explanations in this submission.</p>
+    <p>In preparing this portfolio, AI assistance (Antigravity / Gemini) was used to structure the Jupyter notebook tasks, verify Solidity compiler compatibility, scaffold deployment and local EVM verification scripts (<code>verify_lab2_local.py</code>, <code>deploy_sepolia.py</code>), format the report layout, and refine technical prose in English. All cryptographic experiments in Lab 1 were executed locally in Python, and all Lab 2 smart contracts were compiled with <code>solc 0.8.24</code>, deployed and executed live on the <strong>Ethereum Sepolia testnet</strong>, and cross-checked against a local EVM (<code>py-evm</code>) alongside live market rates from CoinGecko, ExchangeRate API, and public RPCs. I personally reviewed, validated, and take full academic responsibility for all code, outputs, economic calculations, and explanations in this submission.</p>
   </div>
 
   <div class="page-foot"><span>Alinur S. (AIB-2401) · Assignment 1 Portfolio</span><span>Page 5 of 5</span></div>

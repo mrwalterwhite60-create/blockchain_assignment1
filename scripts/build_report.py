@@ -145,10 +145,30 @@ def build_html():
         c_s1 = sepolia["scenario1"]["contract"]
         c_s2 = sepolia["scenario2"]["contract"]
         c_tok = sepolia["loyalty_token"]["contract"]
-        tx_s1 = f"{sepolia['scenario1']['deploy_tx'][:14]}... / {sepolia['scenario1']['confirm_tx'][:14]}..."
-        tx_s2 = f"{sepolia['scenario2']['deploy_tx'][:14]}... / {sepolia['scenario2']['confirm_tx'][:14]}..."
-        tx_tok = f"{sepolia['loyalty_token']['deploy_tx'][:14]}... / {sepolia['loyalty_token']['transfer_tx'][:14]}..."
-        env_badge = "Verified on Sepolia Testnet + Local EVM"
+        tx_s1 = (
+            f"deploy: {sepolia['scenario1']['deploy_tx']} | "
+            f"fund: {sepolia['scenario1']['fund_tx']} | "
+            f"report: {sepolia['scenario1']['report_tx']} | "
+            f"confirm: {sepolia['scenario1']['confirm_tx']}"
+        )
+        tx_s2 = (
+            f"deploy: {sepolia['scenario2']['deploy_tx']} | "
+            f"fund: {sepolia['scenario2']['fund_tx']} | "
+            f"report: {sepolia['scenario2']['report_tx']} | "
+            f"confirm: {sepolia['scenario2']['confirm_tx']}"
+        )
+        tx_tok = (
+            f"deploy: {sepolia['loyalty_token']['deploy_tx']} | "
+            f"transfer: {sepolia['loyalty_token']['transfer_tx']}"
+        )
+        pe = sepolia["part_e"]
+        pe_contract = pe["contract"]
+        pe_data_hash = pe["data_hash"]
+        pe_init = "Funded"
+        pe_final = pe["final_state"]
+        pe_report_line = f"reportReading(65, dataHash) -> tx {pe['report_tx']}  status=1  gasUsed={pe['report_gas']}"
+        pe_confirm_line = f"confirmDelivery()           -> tx {pe['confirm_tx']}  status=1  gasUsed={pe['confirm_gas']}"
+        env_badge = "Live Verified on Ethereum Sepolia Testnet + Local EVM"
     else:
         addr_buyer = lab2["accounts"]["buyer"]
         addr_seller = lab2["accounts"]["seller"]
@@ -159,6 +179,13 @@ def build_html():
         tx_s1 = "Local EVM verified (run deploy_sepolia.py or Remix for Sepolia tx hash)"
         tx_s2 = "Local EVM verified (run deploy_sepolia.py or Remix for Sepolia tx hash)"
         tx_tok = "Local EVM verified (run deploy_sepolia.py or Remix for Sepolia tx hash)"
+        pe = lab2["scenarios"]["python_part_e"]
+        pe_contract = pe["contract"]
+        pe_data_hash = pe["data_hash"]
+        pe_init = pe["initial_state"]
+        pe_final = pe["final_state"]
+        pe_report_line = f"reportReading(65, dataHash) -> status=1  gasUsed={pe['report_gasUsed']}"
+        pe_confirm_line = f"confirmDelivery()           -> status=1  gasUsed={pe['confirm_gasUsed']}"
         env_badge = "Compiled (solc 0.8.24) & Verified on Local EVM (py-evm)"
 
     chart_uri = CHART_PATH.resolve().as_uri()
@@ -460,12 +487,12 @@ def build_html():
       <tr>
         <td><strong>Escrow #1 (Normal)</strong></td>
         <td><code>{esc(c_s1)}</code></td>
-        <td><code>tempX10=65</code> (6.5°C ≤ 8.0°C) → <code>state=Delivered (2)</code>, <code>breached=False</code>, Seller paid <code>0.001 ETH</code>.<br><small>{esc(tx_s1)}</small></td>
+        <td><code>tempX10=65</code> (6.5°C ≤ 8.0°C) → <code>state=Delivered (2)</code>, <code>breached=False</code>, Seller paid <code>0.001 ETH</code>.<br><span style="font-size:6.3pt;font-family:Consolas,monospace;word-break:break-all;color:#334155">{esc(tx_s1)}</span></td>
       </tr>
       <tr>
         <td><strong>Escrow #2 (Breach)</strong></td>
         <td><code>{esc(c_s2)}</code></td>
-        <td><code>tempX10=95</code> (9.5°C &gt; 8.0°C) → <code>state=Refunded (3)</code>, <code>breached=True</code>, Buyer refunded <code>0.001 ETH</code>.<br><small>{esc(tx_s2)}</small></td>
+        <td><code>tempX10=95</code> (9.5°C &gt; 8.0°C) → <code>state=Refunded (3)</code>, <code>breached=True</code>, Buyer refunded <code>0.001 ETH</code>.<br><span style="font-size:6.3pt;font-family:Consolas,monospace;word-break:break-all;color:#334155">{esc(tx_s2)}</span></td>
       </tr>
       <tr>
         <td><strong>Negative Test (Seller)</strong></td>
@@ -475,7 +502,7 @@ def build_html():
       <tr>
         <td><strong>LoyaltyToken (ALP)</strong></td>
         <td><code>{esc(c_tok)}</code></td>
-        <td>Supply: <code>1,000,000 ALP</code>. Transferred <code>100 ALP</code> (<code>100×10^18</code>). Buyer: <code>999,900 ALP</code>, Seller: <code>100 ALP</code>.<br><small>{esc(tx_tok)}</small></td>
+        <td>Supply: <code>1,000,000 ALP</code>. Transferred <code>100 ALP</code> (<code>100×10^18</code>). Buyer: <code>999,900 ALP</code>, Seller: <code>100 ALP</code>.<br><span style="font-size:6.3pt;font-family:Consolas,monospace;word-break:break-all;color:#334155">{esc(tx_tok)}</span></td>
       </tr>
     </tbody>
   </table>
@@ -487,19 +514,19 @@ def build_html():
 
   <h3>Part E — Python <code>web3.py</code> Interaction Output (<code>lab2_interact.py</code>, Escrow #3)</h3>
   <pre>=== Part E: Python Interaction Flow (Escrow #3, dataHash = Web3.keccak(text="demo batch #1")) ===
-Contract : {esc(lab2["scenarios"]["python_part_e"]["contract"])}
-dataHash : {esc(lab2["scenarios"]["python_part_e"]["data_hash"])}
+Contract : {esc(pe_contract)}
+dataHash : {esc(pe_data_hash)}
 --- Initial State ---
 buyer   : {esc(addr_buyer)}
 seller  : {esc(addr_seller)}
-state   : {esc(lab2["scenarios"]["python_part_e"]["initial_state"])}
+state   : {esc(pe_init)}
 price   : 0.001 ETH
 breached: False
 --- Oracle Calls ---
-reportReading(65, dataHash) -> status=1  gasUsed={lab2["scenarios"]["python_part_e"]["report_gasUsed"]}
-confirmDelivery()           -> status=1  gasUsed={lab2["scenarios"]["python_part_e"]["confirm_gasUsed"]}
+{esc(pe_report_line)}
+{esc(pe_confirm_line)}
 --- Final State ---
-state   : {esc(lab2["scenarios"]["python_part_e"]["final_state"])}
+state   : {esc(pe_final)}
 price   : 0 ETH
 breached: False</pre>
 
@@ -609,7 +636,7 @@ breached: False</pre>
 
   <h2>AI Use Statement</h2>
   <div class="callout">
-    <p>In preparing this portfolio, AI assistance (Antigravity / Gemini) was used to structure the Jupyter notebook tasks, verify Solidity compiler compatibility, scaffold local EVM test scripts (<code>verify_lab2_local.py</code>), format the report layout, and refine technical prose in English. All cryptographic experiments in Lab 1 (avalanche counts, difficulties 3–6 benchmarks, tampering, forgery, impersonation, and the <code>BalancedChain</code> double-spend extension) were executed locally in Python, and all Lab 2 smart contracts were compiled with <code>solc 0.8.24</code> and verified against a local EVM (<code>py-evm</code>) alongside live market prices retrieved from CoinGecko, ExchangeRate API, and public Ethereum/Arbitrum RPCs. I personally reviewed, validated, and take full academic responsibility for all code, outputs, economic calculations, and explanations in this submission.</p>
+    <p>In preparing this portfolio, AI assistance (Antigravity / Gemini) was used to structure the Jupyter notebook tasks, verify Solidity compiler compatibility, scaffold deployment and local EVM verification scripts (<code>verify_lab2_local.py</code>, <code>deploy_sepolia.py</code>), format the report layout, and refine technical prose in English. All cryptographic experiments in Lab 1 were executed locally in Python, and all Lab 2 smart contracts were compiled with <code>solc 0.8.24</code>, deployed and executed live on the <strong>Ethereum Sepolia testnet</strong>, and cross-checked against a local EVM (<code>py-evm</code>) alongside live market rates from CoinGecko, ExchangeRate API, and public RPCs. I personally reviewed, validated, and take full academic responsibility for all code, outputs, economic calculations, and explanations in this submission.</p>
   </div>
 
   <div class="page-foot"><span>Alinur S. (AIB-2401) · Assignment 1 Portfolio</span><span>Page 5 of 5</span></div>
